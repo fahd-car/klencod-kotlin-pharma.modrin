@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#102b4e">
+<title>PharmaNex Pro | إدارة الصيدلية</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;600;700;800&display=swap');
+:root{--navy:#102b4e;--navy2:#173e67;--teal:#16a6a1;--teal2:#dff5f3;--bg:#eef2f6;--line:#d5dee8;--text:#1c2b3a;--muted:#718096;--white:#fff;--red:#c74747;--gold:#c99a35}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:'Tajawal',Tahoma,Arial,sans-serif;font-size:15px}
+button,input,select,textarea{font:inherit}button{cursor:pointer}
+.app{min-height:100vh;display:flex;flex-direction:column}
+.topbar{height:42px;background:#f8fafc;border-bottom:1px solid #cbd5df;display:flex;align-items:center;justify-content:space-between;padding:0 14px;box-shadow:0 1px 3px #0000000c}
+.brand-mini{font-weight:800;color:var(--navy);display:flex;align-items:center;gap:8px}.brand-mark{width:25px;height:25px;border-radius:7px;background:linear-gradient(145deg,var(--teal),var(--navy));color:white;display:grid;place-items:center;font-weight:800}
+.menu{display:flex;gap:5px;align-items:center}.menu button{border:0;background:transparent;color:#283849;padding:7px 11px;border-radius:4px}.menu button:hover,.menu button.active{background:#e3edf5;color:var(--navy)}
+.toolbar{display:flex;gap:5px;padding:7px 10px;background:#e8eef4;border-bottom:1px solid #cbd5df;overflow-x:auto}
+.tool{min-width:62px;height:57px;border:1px solid #c5d1dc;border-radius:5px;background:linear-gradient(#fff,#eaf0f5);color:var(--navy);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;font-size:11px;font-weight:700}
+.tool .ico{font-size:23px;line-height:25px}.tool:hover{border-color:var(--teal);background:var(--teal2)}
+.layout{display:grid;grid-template-columns:270px minmax(0,1fr);gap:8px;padding:8px;flex:1;min-height:0;direction:ltr}
+.workspace{background:white;border:1px solid #cbd5df;min-height:600px;box-shadow:0 1px 4px #102b4e12;overflow:auto;grid-column:2;grid-row:1;min-width:0;direction:rtl}
+.sidebar{display:flex;flex-direction:column;gap:8px;grid-column:1;grid-row:1;min-width:0;direction:rtl}
+.sidegroup{background:#fff;border:1px solid #cbd5df;box-shadow:0 1px 3px #102b4e0d}
+.sidehead{background:linear-gradient(90deg,#dce8f2,#c8d9e8);padding:9px 12px;color:var(--navy);font-weight:800;border-bottom:1px solid #b9cbd9;display:flex;justify-content:space-between;align-items:center}
+.sideitems{padding:7px 9px;display:grid;gap:2px}.sideitems button{border:0;background:transparent;text-align:right;padding:6px 10px;border-radius:3px;color:#34485c}.sideitems button:hover,.sideitems button.selected{background:#e4f5f4;color:#087e7b;font-weight:700}
+.status{height:30px;background:#e5ebf1;border-top:1px solid #c5d0db;display:flex;align-items:center;justify-content:space-between;padding:0 12px;color:#526477;font-size:12px}
+.home{min-height:600px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:28px;background:radial-gradient(ellipse at 50% 25%,#fff 0,#f8fbfd 50%,#e5eef6 100%)}
+.home h1{font-size:clamp(38px,5vw,68px);margin:0;color:var(--navy);font-weight:800;letter-spacing:-1px}.home .english{font-size:clamp(23px,3vw,38px);color:#71849a;font-weight:700;margin-top:-5px}.home .tag{color:var(--teal);font-size:23px;font-weight:800;margin:15px 0 25px}
+.home-logo{width:126px;height:126px;border-radius:32px;background:linear-gradient(145deg,#1bb9b1,#102b4e);display:grid;place-items:center;color:#fff;font-size:64px;box-shadow:0 14px 35px #102b4e33;margin-bottom:18px}
+.home-stats{display:grid;grid-template-columns:repeat(4,minmax(120px,1fr));gap:10px;width:min(850px,100%);margin-top:22px}.stat{background:white;border:1px solid var(--line);border-radius:6px;padding:12px;box-shadow:0 2px 5px #102b4e0b}.stat small{color:var(--muted)}.stat strong{display:block;font-size:21px;color:var(--navy);margin-top:4px}
+.page{padding:18px 20px}.page-title{display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:2px solid #e5edf3;padding-bottom:12px;margin-bottom:16px}.page-title h2{margin:0;color:var(--navy);font-size:24px}.subtitle{color:var(--muted);font-size:13px;margin-top:3px}
+.actions{display:flex;gap:7px;flex-wrap:wrap}.btn{border:1px solid #c5d2df;background:#f7fafc;color:var(--navy);padding:8px 13px;border-radius:4px;font-weight:700}.btn.primary{background:var(--navy);border-color:var(--navy);color:white}.btn.teal{background:var(--teal);border-color:var(--teal);color:white}.btn.danger{color:#a22;border-color:#e6caca;background:#fff8f8}.btn:hover{filter:brightness(.97)}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:16px}.card{border:1px solid var(--line);background:white;border-radius:5px;padding:13px}.card .label{color:var(--muted);font-size:13px}.card .value{font-size:22px;font-weight:800;color:var(--navy);margin-top:5px}.card .hint{font-size:12px;color:var(--teal);margin-top:3px}
+.panel{border:1px solid var(--line);background:#fff;margin-bottom:14px}.panel-head{background:#f2f6f9;border-bottom:1px solid var(--line);padding:10px 13px;font-weight:800;color:var(--navy)}.panel-body{padding:13px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}.formgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px}.field{display:flex;flex-direction:column;gap:5px}.field label{font-size:13px;color:#53677a;font-weight:700}.field input,.field select,.field textarea,.search{width:100%;border:1px solid #cbd6e0;border-radius:4px;padding:9px 10px;background:#fff;color:var(--text);outline:none}.field input:focus,.field select:focus,.search:focus{border-color:var(--teal);box-shadow:0 0 0 2px #16a6a11c}
+.tablewrap{overflow:auto;border:1px solid var(--line)}table{width:100%;border-collapse:collapse;min-width:650px}th{background:#eaf0f5;color:var(--navy);font-weight:800;text-align:right}th,td{padding:9px 10px;border-bottom:1px solid #e4eaf0;white-space:nowrap}tbody tr:hover{background:#f4fbfa}.empty{text-align:center;color:var(--muted);padding:28px}
+.rowtools{display:flex;gap:5px}.mini{border:1px solid var(--line);background:#fff;border-radius:3px;padding:4px 8px;color:var(--navy)}
+.notice{padding:10px 12px;background:#e9f7f6;border-right:3px solid var(--teal);color:#176e6b;margin-bottom:12px}.warning{background:#fff7e7;border-right-color:var(--gold);color:#80601c}
+.quicklinks{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.quicklinks button{padding:16px 10px;border:1px solid var(--line);background:#fbfdff;border-radius:5px;color:var(--navy);font-weight:800}.quicklinks button span{display:block;font-size:25px;margin-bottom:5px}
+.cloudbadge{font-size:12px;padding:5px 9px;border-radius:4px;background:#eef4f8;color:#526477}.unitnote{font-size:12px;color:#718096;margin-top:5px}.footerline{margin-top:18px;padding:10px;background:linear-gradient(90deg,var(--navy),#1b5578);color:#fff;text-align:center;font-weight:700}
+@media(max-width:900px){.layout{grid-template-columns:1fr;direction:rtl}.sidebar{grid-column:1;grid-row:2;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));order:2}.workspace{grid-column:1;grid-row:1}.workspace{min-height:520px}.home-stats{grid-template-columns:repeat(2,1fr)}.cards{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.topbar{height:auto;min-height:42px;align-items:flex-start;flex-direction:column;padding:7px 10px}.menu{width:100%;overflow:auto}.menu button{white-space:nowrap}.toolbar{padding:5px}.tool{min-width:55px;height:51px}.layout{padding:5px}.sidebar{grid-template-columns:1fr}.page{padding:13px 11px}.page-title{align-items:flex-start;flex-direction:column}.formgrid,.grid2{grid-template-columns:1fr}.cards{gap:7px}.card{padding:10px}.card .value{font-size:18px}.quicklinks{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="topbar">
+  <div class="brand-mini"><span class="brand-mark">P</span> PharmaNex Pro <span style="font-weight:400;color:#718096">| نظام إدارة الصيدلية</span></div>
+  <nav class="menu">
+    <button onclick="show('home')">الشاشة الرئيسية</button><button onclick="show('sales')">المبيعات</button><button onclick="show('purchases')">المشتريات</button><button onclick="show('accounts')">العمليات المالية</button><button onclick="show('reports')">التقارير</button><button onclick="show('settings')">إدارة النظام</button>
+  </nav>
+</header>
+<div class="toolbar">
+  <button class="tool" onclick="show('sales')"><span class="ico">🧾</span>فاتورة بيع</button>
+  <button class="tool" onclick="show('purchases')"><span class="ico">📥</span>فاتورة شراء</button>
+  <button class="tool" onclick="show('medicines')"><span class="ico">💊</span>الأدوية</button>
+  <button class="tool" onclick="show('inventory')"><span class="ico">📦</span>المخزون</button>
+  <button class="tool" onclick="show('suppliers')"><span class="ico">🚚</span>الموردون</button>
+  <button class="tool" onclick="show('expenses')"><span class="ico">💸</span>المصروفات</button>
+  <button class="tool" onclick="show('accounts')"><span class="ico">🧮</span>الحسابات</button>
+  <button class="tool" onclick="show('stocktake')"><span class="ico">📋</span>الجرد</button>
+  <button class="tool" onclick="show('reports')"><span class="ico">📊</span>التقارير</button>
+  <button class="tool" onclick="show('settings')"><span class="ico">⚙️</span>الإعدادات</button>
+</div>
+<div class="layout">
+<main class="workspace" id="workspace"></main>
+<aside class="sidebar" aria-label="القائمة الجانبية">
+  <section class="sidegroup"><div class="sidehead"><span>📦 العمليات المخزنية</span><span>⌃</span></div><div class="sideitems">
+    <button onclick="show('medicines')">دليل الأصناف والأدوية</button>
+    <button onclick="show('purchases')">فاتورة المشتريات</button>
+    <button onclick="show('sales')">فاتورة المبيعات</button>
+    <button onclick="show('inventory')">أرصدة وحركة المخزون</button>
+    <button onclick="show('stocktake')">الجرد وتسوية الكميات</button>
+  </div></section>
+  <section class="sidegroup"><div class="sidehead"><span>💰 العمليات المالية</span><span>⌃</span></div><div class="sideitems">
+    <button onclick="show('accounts')">الحسابات والأرباح</button>
+    <button onclick="show('expenses')">المصروفات وسندات الصرف</button>
+    <button onclick="show('suppliers')">الموردون والمستحقات</button>
+  </div></section>
+  <section class="sidegroup"><div class="sidehead"><span>🗂️ الأرشيف</span><span>⌃</span></div><div class="sideitems">
+    <button onclick="show('archive')">أرشيف فواتير المشتريات</button>
+    <button onclick="show('archive')">أرشيف فواتير المبيعات</button>
+    <button onclick="show('archive')">سجل المستندات والحركات</button>
+  </div></section>
+  <section class="sidegroup"><div class="sidehead"><span>📊 التقارير</span><span>⌃</span></div><div class="sideitems">
+    <button onclick="show('reports')">التقارير العامة</button>
+    <button onclick="show('accounts')">الأرباح والمصروفات</button>
+    <button onclick="show('inventory')">أرصدة الأصناف</button>
+    <button onclick="show('stocktake')">الجرد</button>
+  </div></section>
+</aside>
+</div>
+<footer class="status"><span>PharmaNex Pro — نظام محلي لإدارة الصيدلية</span><span id="clock"></span><span id="cloudStatus" class="cloudbadge">المزامنة السحابية: جارٍ التهيئة</span><span>العملة: ريال يمني</span></footer>
+</div>
+<script>
+const $=s=>document.querySelector(s);
+const money=n=>Number(n||0).toLocaleString('ar-YE',{maximumFractionDigits:2})+' ر.ي';
+let db=JSON.parse(localStorage.getItem('pharmanex_db')||'{"medicines":[],"suppliers":[],"sales":[],"purchases":[],"expenses":[]}');db.medicines.forEach(m=>{if(m.qtyBase===undefined&&m.qty!==undefined){let f=(m.stripFactor||1)*(m.stripsPerBox||1);m.qtyBase=Number(m.qty)*f;m.costBaseAvg=Number(m.cost||0)/f;m.baseUnit=m.baseUnit||'حبة';m.priceBox=m.priceBox??m.price??0;m.minBase=m.minBase??m.min??0}});
+function save(){localStorage.setItem('pharmanex_db',JSON.stringify(db));window.dispatchEvent(new Event('pharmanex-data-changed'))}
+window.getPharmaData=()=>db;window.setPharmaData=d=>{db={medicines:[],suppliers:[],sales:[],purchases:[],expenses:[],...d};save();show('home')};
+function id(){return Date.now().toString(36)+Math.random().toString(36).slice(2,6)}
+function today(){return new Date().toISOString().slice(0,10)}
+function setActive(key){document.querySelectorAll('.sideitems button').forEach(b=>b.classList.remove('selected'))}
+function shell(title,desc,body,buttons=''){return `<div class="page"><div class="page-title"><div><h2>${title}</h2><div class="subtitle">${desc||''}</div></div><div class="actions">${buttons}</div></div>${body}</div>`}
+function btn(text,fn,cls=''){return `<button class="btn ${cls}" onclick="${fn}">${text}</button>`}
+function home(){let sales=db.sales.reduce((a,x)=>a+x.total,0),profit=db.sales.reduce((a,x)=>a+x.profit,0),stock=db.medicines.reduce((a,x)=>a+baseQty(x)*unitCost(x),0);return `<div class="home"><div class="home-logo">℞</div><h1>PharmaNex Pro</h1><div class="english">Pharmacy Management System</div><div class="tag">نظام الصيدلية الذكي لإدارة المبيعات والمخزون</div><div class="home-stats"><div class="stat"><small>مبيعات اليوم</small><strong>${money(db.sales.filter(x=>x.date===today()).reduce((a,x)=>a+x.total,0))}</strong></div><div class="stat"><small>أرباح اليوم</small><strong>${money(db.sales.filter(x=>x.date===today()).reduce((a,x)=>a+x.profit,0))}</strong></div><div class="stat"><small>عدد الأصناف</small><strong>${db.medicines.length}</strong></div><div class="stat"><small>قيمة المخزون بالتكلفة</small><strong>${money(stock)}</strong></div></div><div class="footerline" style="width:100%;max-width:850px;margin-top:25px">إدارة دقيقة — مخزون منظم — حسابات واضحة</div></div>`}
+function show(k){setActive(k);let w=$('#workspace');if(k==='home'){w.innerHTML=home();return}
+let pages={
+medicines:()=>shell('دليل الأدوية','إضافة وإدارة الأصناف الدوائية',`<div class="actions" style="margin-bottom:12px"><input class="search" id="medSearch" placeholder="ابحث بالاسم التجاري أو العلمي أو الباركود..." oninput="filterTable('medTable',this.value)" style="max-width:420px"></div><div class="tablewrap"><table id="medTable"><thead><tr><th>الاسم التجاري</th><th>الاسم العلمي</th><th>التركيز</th><th>وحدة الأساس</th><th>الرصيد بوحدة الأساس</th><th>تكلفة وحدة الأساس</th><th>سعر العلبة</th><th>إجراء</th></tr></thead><tbody>${db.medicines.map(m=>`<tr><td>${m.name}</td><td>${m.generic||'—'}</td><td>${m.strength||'—'}</td><td>${m.baseUnit||m.unit||"حبة"}</td><td>${baseQty(m)}</td><td>${money(unitCost(m))}</td><td>${money(m.priceBox??m.price??0)}</td><td><button class="mini" onclick="deleteMed('${m.id}')">حذف</button></td></tr>`).join('')||`<tr><td colspan="8" class="empty">لا توجد أدوية. أضف أول صنف من زر «إضافة دواء».</td></tr>`}</tbody></table></div>`,btn('+ إضافة دواء','show(\'addmedicine\')','primary')),
+addmedicine:()=>shell('إضافة دواء جديد','أدخل بيانات الصنف — سيُحفظ محلياً على الهاتف',`<div class="panel"><div class="panel-head">بيانات الدواء</div><div class="panel-body"><form id="medForm" onsubmit="addMedicine(event)"><div class="formgrid">
+<div class="field"><label>الاسم التجاري *</label><input name="name" required placeholder="مثال: Mobic"></div>
+<div class="field"><label>الاسم العلمي</label><input name="generic" placeholder="مثال: Meloxicam"></div>
+<div class="field"><label>التركيز</label><input name="strength" placeholder="15 mg"></div>
+<div class="field"><label>الشكل الصيدلاني</label><select name="form"><option>Tablet</option><option>Capsule</option><option>Syrup</option><option>Injection</option><option>Cream</option><option>Ointment</option><option>Drops</option><option>Other</option></select></div>
+<div class="field"><label>وحدة الأساس (أصغر وحدة)</label><input name="baseUnit" value="حبة" required></div>
+<div class="field"><label>عدد وحدات الأساس في الشريط</label><input name="stripFactor" type="number" min="1" value="10" required></div>
+<div class="field"><label>عدد الشرائط في العلبة</label><input name="stripsPerBox" type="number" min="1" value="10" required></div>
+<div class="field"><label>سعر شراء العلبة (ر.ي)</label><input name="buyBox" type="number" min="0" step=".01" required></div>
+<div class="field"><label>سعر بيع العلبة (ر.ي)</label><input name="priceBox" type="number" min="0" step=".01" required></div>
+<div class="field"><label>سعر بيع الشريط (ر.ي)</label><input name="priceStrip" type="number" min="0" step=".01" value="0"></div>
+<div class="field"><label>سعر بيع الحبة (ر.ي)</label><input name="pricePiece" type="number" min="0" step=".01" value="0"></div>
+<div class="field"><label>الكمية الافتتاحية بالعلبة</label><input name="openingBoxes" type="number" min="0" value="0"></div>
+<div class="field"><label>حد التنبيه الأدنى بوحدة الأساس</label><input name="minBase" type="number" min="0" value="10"></div>
+<div class="field"><label>الشركة المصنعة</label><input name="manufacturer"></div>
+<div class="field"><label>الباركود</label><input name="barcode"></div>
+</div><div class="unitnote">مثال: 10 حبات في الشريط × 10 شرائط في العلبة = 100 حبة في العلبة. أدخل أسعار البيع لكل وحدة تريد بيعها.</div></div><div class="actions" style="margin-top:15px">${btn('حفظ الدواء','document.getElementById("medForm").requestSubmit()','primary')}<button type="reset" class="btn">مسح الحقول</button></div></form></div></div>`),
+sales:()=>shell('المبيعات','إنشاء فاتورة بيع واحتساب الربح تلقائياً',`<div class="notice">اختر الدواء والكمية. يتم خصم الكمية من المخزون بعد حفظ الفاتورة.</div><div class="panel"><div class="panel-head">فاتورة بيع جديدة</div><div class="panel-body"><div class="formgrid"><div class="field"><label>الدواء</label><select id="saleMed" onchange="fillSalePrice()">${db.medicines.map(m=>`<option value="${m.id}">${m.name} — المتاح: ${baseQty(m)} ${m.baseUnit||'وحدة'}</option>`).join('')}</select></div><div class="field"><label>وحدة البيع</label><select id="saleUnit" onchange="fillSalePrice()"><option value="box">علبة</option><option value="strip">شريط</option><option value="piece">حبة</option></select></div><div class="field"><label>الكمية</label><input id="saleQty" type="number" min="0.01" step="0.01" value="1"></div><div class="field"><label>سعر البيع للوحدة (ر.ي)</label><input id="salePrice" type="number" min="0" step=".01"></div></div><div class="unitnote" id="saleAvailability">اختر الدواء ووحدة البيع.</div><div class="actions" style="margin-top:12px">${btn('إضافة إلى الفاتورة','addSaleLine()','teal')}</div><div id="saleDraft" style="margin-top:15px"></div></div></div><div class="panel"><div class="panel-head">فواتير المبيعات السابقة</div><div class="panel-body">${salesTable()}</div></div>`,btn('تحديث','show(\'sales\')')),
+purchases:()=>shell('المشتريات','يمكنك إضافة دواء جديد مباشرةً من فاتورة الشراء حتى لو كان المخزون فارغاً',`<div class="panel"><div class="panel-head">فاتورة شراء جديدة</div><div class="panel-body"><div class="formgrid"><div class="field"><label>المورد</label><select id="buySupplier"><option value="">— اختر المورد —</option>${db.suppliers.map(s=>`<option>${s.name}</option>`)}</select></div><div class="field"><label>الدواء</label><select id="buyMed" onchange="toggleNewPurchaseMed()"><option value="">— اختر دواءً مسجلاً —</option>${db.medicines.map(m=>`<option value="${m.id}">${m.name}</option>`).join('')}<option value="__new__">＋ إضافة دواء جديد الآن</option></select></div><div class="field"><label>وحدة الشراء</label><select id="buyUnit"><option value="box">علبة</option><option value="strip">شريط</option><option value="piece">حبة</option></select></div><div class="field"><label>الكمية</label><input id="buyQty" type="number" min="0.01" step="0.01" value="1"></div><div class="field"><label>سعر شراء الوحدة (ر.ي)</label><input id="buyCost" type="number" min="0" step=".01"></div><div class="field"><label>تاريخ الصلاحية</label><input id="buyExpiry" type="date"></div><div class="field"><label>المبلغ المدفوع</label><input id="buyPaid" type="number" min="0" value="0"></div></div><div id="newPurchaseMed" class="panel" style="display:none;margin-top:14px"><div class="panel-head">بيانات الصنف الجديد</div><div class="panel-body"><div class="formgrid"><div class="field"><label>الاسم التجاري *</label><input id="newBuyName" placeholder="اسم الدواء"></div><div class="field"><label>الاسم العلمي</label><input id="newBuyGeneric" placeholder="الاسم العلمي"></div><div class="field"><label>التركيز</label><input id="newBuyStrength" placeholder="مثال: 500 mg"></div><div class="field"><label>الشكل الصيدلاني</label><select id="newBuyForm"><option>Tablet</option><option>Capsule</option><option>Syrup</option><option>Injection</option><option>Cream</option><option>Ointment</option><option>Drops</option><option>Other</option></select></div><div class="field"><label>وحدة الأساس</label><input id="newBuyBase" value="حبة"></div><div class="field"><label>عدد الوحدات في الشريط</label><input id="newBuyStrip" type="number" min="1" value="10"></div><div class="field"><label>عدد الشرائط في العلبة</label><input id="newBuyStrips" type="number" min="1" value="10"></div><div class="field"><label>سعر بيع العلبة (ر.ي)</label><input id="newBuyPriceBox" type="number" min="0" step=".01" value="0"></div><div class="field"><label>سعر بيع الشريط (ر.ي)</label><input id="newBuyPriceStrip" type="number" min="0" step=".01" value="0"></div><div class="field"><label>سعر بيع الحبة (ر.ي)</label><input id="newBuyPricePiece" type="number" min="0" step=".01" value="0"></div><div class="field"><label>الشركة المصنعة</label><input id="newBuyManufacturer"></div><div class="field"><label>الباركود</label><input id="newBuyBarcode"></div></div><div class="unitnote">سيُنشأ الصنف تلقائياً ويُضاف إليه رصيد الكمية الموجودة في فاتورة الشراء.</div></div></div><div class="unitnote">تُضاف كمية المشتريات إلى المخزون ويُحدّث متوسط التكلفة تلقائياً.</div><div class="actions" style="margin-top:12px">${btn('حفظ فاتورة الشراء','addPurchase()','primary')}</div></div></div><div class="panel"><div class="panel-head">سجل المشتريات</div><div class="panel-body">${purchasesTable()}</div></div>`,btn('+ مورد جديد','show(\'suppliers\')')), 
+inventory:()=>shell('المخزون','الأرصدة الحالية والتنبيه عند انخفاض الكمية',`<div class="cards"><div class="card"><div class="label">عدد الأصناف</div><div class="value">${db.medicines.length}</div></div><div class="card"><div class="label">أصناف تحت الحد الأدنى</div><div class="value">${db.medicines.filter(m=>baseQty(m)<=Number(m.minBase??m.min??0)).length}</div></div><div class="card"><div class="label">إجمالي الوحدات</div><div class="value">${db.medicines.reduce((a,m)=>a+baseQty(m),0)}</div></div><div class="card"><div class="label">قيمة المخزون</div><div class="value">${money(db.medicines.reduce((a,m)=>a+baseQty(m)*unitCost(m),0))}</div></div></div><div class="tablewrap"><table><thead><tr><th>الصنف</th><th>الرصيد بوحدة الأساس</th><th>الحد الأدنى</th><th>تكلفة وحدة الأساس</th><th>قيمة المخزون</th><th>الحالة</th></tr></thead><tbody>${db.medicines.map(m=>`<tr><td>${m.name}</td><td>${baseQty(m)}</td><td>${m.minBase??m.min??0}</td><td>${money(unitCost(m))}</td><td>${money(baseQty(m)*unitCost(m))}</td><td>${baseQty(m)<=(m.minBase??m.min??0)?'<b style="color:#b47b16">يحتاج إعادة طلب</b>':'متوفر'}</td></tr>`).join('')||'<tr><td colspan="6" class="empty">لا توجد أصناف مسجلة.</td></tr>'}</tbody></table></div>`),
+suppliers:()=>shell('إدارة الموردين','بيانات الموردين والأرصدة المستحقة',`<div class="panel"><div class="panel-head">إضافة مورد</div><div class="panel-body"><form id="supForm" onsubmit="addSupplier(event)"><div class="formgrid"><div class="field"><label>اسم المورد *</label><input name="name" required></div><div class="field"><label>رقم الهاتف</label><input name="phone"></div><div class="field"><label>العنوان</label><input name="address"></div></div><div class="actions" style="margin-top:12px"><button class="btn primary">حفظ المورد</button></div></form></div></div><div class="tablewrap"><table><thead><tr><th>المورد</th><th>الهاتف</th><th>العنوان</th><th>إجمالي المشتريات</th></tr></thead><tbody>${db.suppliers.map(s=>`<tr><td>${s.name}</td><td>${s.phone||'—'}</td><td>${s.address||'—'}</td><td>${money(db.purchases.filter(p=>p.supplier===s.name).reduce((a,p)=>a+p.total,0))}</td></tr>`).join('')||'<tr><td colspan="4" class="empty">لم تتم إضافة موردين.</td></tr>'}</tbody></table></div>`),
+expenses:()=>shell('المصروفات','تسجيل مصروفات الصيدلية اليومية',`<div class="panel"><div class="panel-head">إضافة مصروف</div><div class="panel-body"><form id="expForm" onsubmit="addExpense(event)"><div class="formgrid"><div class="field"><label>بيان المصروف *</label><input name="title" required></div><div class="field"><label>المبلغ (ر.ي) *</label><input name="amount" type="number" min="0" step=".01" required></div><div class="field"><label>التاريخ</label><input name="date" type="date" value="${today()}"></div></div><div class="actions" style="margin-top:12px"><button class="btn primary">حفظ المصروف</button></div></form></div></div><div class="tablewrap"><table><thead><tr><th>التاريخ</th><th>البيان</th><th>المبلغ</th></tr></thead><tbody>${db.expenses.map(e=>`<tr><td>${e.date}</td><td>${e.title}</td><td>${money(e.amount)}</td></tr>`).join('')||'<tr><td colspan="3" class="empty">لا توجد مصروفات مسجلة.</td></tr>'}</tbody></table></div>`),
+accounts:()=>{let rev=db.sales.reduce((a,x)=>a+x.total,0),cost=db.sales.reduce((a,x)=>a+x.cost,0),gross=rev-cost,exp=db.expenses.reduce((a,x)=>a+x.amount,0);return shell('الحسابات والأرباح','ملخص مالي مبني على فواتير المبيعات والمصروفات المسجلة',`<div class="cards"><div class="card"><div class="label">إجمالي المبيعات</div><div class="value">${money(rev)}</div></div><div class="card"><div class="label">تكلفة البضاعة المباعة</div><div class="value">${money(cost)}</div></div><div class="card"><div class="label">الربح الإجمالي</div><div class="value">${money(gross)}</div></div><div class="card"><div class="label">المصروفات</div><div class="value">${money(exp)}</div></div></div><div class="panel"><div class="panel-head">ملخص صافي الربح</div><div class="panel-body"><h2 style="color:var(--teal);margin:0">${money(gross-exp)}</h2><p class="subtitle">صافي الربح = المبيعات − تكلفة البضاعة المباعة − المصروفات المسجلة.</p><div class="notice warning">هذا ملخص أولي. لا يمثل الرصيد النقدي أو رأس المال، ولا يشمل الديون أو السحوبات إلا بعد تسجيل وحدات تلك الوظائف.</div></div></div><div class="panel"><div class="panel-head">أرباح المبيعات حسب الفاتورة</div><div class="panel-body">${salesTable()}</div></div>` )},
+stocktake:()=>shell('الجرد والصلاحيات','مراجعة الكميات الفعلية ومتابعة تواريخ انتهاء التشغيلات',`<div class="notice warning">في هذه النسخة الأولية، الجرد يعرض أرصدة الأصناف. إدارة التشغيلات وتواريخ الصلاحية التفصيلية ستضاف في مرحلة تطوير لاحقة.</div><div class="tablewrap"><table><thead><tr><th>الصنف</th><th>الرصيد المسجل</th><th>الكمية الفعلية</th><th>الفرق</th><th>إجراء</th></tr></thead><tbody>${db.medicines.map(m=>`<tr><td>${m.name}</td><td>${m.qty}</td><td><input type="number" min="0" id="count_${m.id}" value="${baseQty(m)}" style="width:90px;padding:5px"></td><td id="diff_${m.id}">0</td><td><button class="mini" onclick="adjustStock('${m.id}')">اعتماد الجرد</button></td></tr>`).join('')||'<tr><td colspan="5" class="empty">لا توجد أصناف للجرد.</td></tr>'}</tbody></table></div>`),
+reports:()=>shell('التقارير','تقارير المبيعات والأرباح والمخزون',`<div class="quicklinks"><button onclick="show('accounts')"><span>📈</span>تقرير الأرباح</button><button onclick="show('sales')"><span>🧾</span>تقرير المبيعات</button><button onclick="show('purchases')"><span>📥</span>تقرير المشتريات</button><button onclick="show('inventory')"><span>📦</span>تقرير المخزون</button><button onclick="show('expenses')"><span>💸</span>تقرير المصروفات</button><button onclick="exportCSV()"><span>📊</span>تصدير بيانات الأدوية CSV</button></div><div class="panel" style="margin-top:15px"><div class="panel-head">ملخص حسب الفترة</div><div class="panel-body"><div class="formgrid"><div class="field"><label>من تاريخ</label><input type="date" id="fromDate" value="${today().slice(0,8)}01"></div><div class="field"><label>إلى تاريخ</label><input type="date" id="toDate" value="${today()}"></div><div class="field"><label>&nbsp;</label><button class="btn primary" onclick="periodReport()">عرض التقرير</button></div></div><div id="periodResult" style="margin-top:12px"></div></div></div>`),
+archive:()=>shell('الأرشيف','سجل المستندات المسجلة في النظام — عرض فقط',`<div class="panel"><div class="panel-head">أرشيف فواتير المشتريات</div><div class="panel-body">${purchasesTable()}</div></div><div class="panel"><div class="panel-head">أرشيف فواتير المبيعات</div><div class="panel-body">${salesTable()}</div></div><div class="notice">الأرشيف يعرض الفواتير المحفوظة حالياً. حذف المستندات أو تعديلها غير متاح من هذه الشاشة.</div>`),
+settings:()=>shell('الإعدادات والنسخ الاحتياطي','إدارة بيانات التطبيق وحفظ نسخة احتياطية على الهاتف',`<div class="panel"><div class="panel-head">النسخ الاحتياطي المحلي</div><div class="panel-body"><div class="notice">بياناتك محفوظة في مساحة المتصفح على هذا الجهاز. صدّر نسخة احتياطية بانتظام واحفظها في مكان آمن.</div><div class="actions">${btn('مزامنة الآن مع Firebase','cloudSyncNow()','teal')}${btn('تصدير نسخة احتياطية JSON','backup()','primary')}<label class="btn" for="restoreFile">استعادة نسخة احتياطية</label><input id="restoreFile" type="file" accept=".json,application/json" style="display:none" onchange="restore(event)">${btn('مسح جميع البيانات','clearData()','danger')}</div></div></div><div class="panel"><div class="panel-head">معلومات النظام</div><div class="panel-body">PharmaNex Pro — إصدار تجريبي أولي<br>العملة: الريال اليمني<br>التخزين المحلي: على هذا الجهاز. المزامنة السحابية: Firebase Firestore عند تفعيلها.</div></div>`)
+};
+w.innerHTML=(pages[k]||pages.home)();if(k==='sales'&&db.medicines.length)fillSalePrice();
+}
+function salesTable(){return `<div class="tablewrap"><table><thead><tr><th>رقم الفاتورة</th><th>التاريخ</th><th>الإجمالي</th><th>التكلفة</th><th>الربح</th></tr></thead><tbody>${db.sales.map(s=>`<tr><td>${s.no}</td><td>${s.date}</td><td>${money(s.total)}</td><td>${money(s.cost)}</td><td>${money(s.profit)}</td></tr>`).join('')||'<tr><td colspan="5" class="empty">لا توجد فواتير مبيعات.</td></tr>'}</tbody></table></div>`}
+function purchasesTable(){return `<div class="tablewrap"><table><thead><tr><th>رقم الفاتورة</th><th>التاريخ</th><th>المورد</th><th>الإجمالي</th><th>المدفوع</th><th>المتبقي</th></tr></thead><tbody>${db.purchases.map(p=>`<tr><td>${p.no}</td><td>${p.date}</td><td>${p.supplier||'—'}</td><td>${money(p.total)}</td><td>${money(p.paid)}</td><td>${money(p.total-p.paid)}</td></tr>`).join('')||'<tr><td colspan="6" class="empty">لا توجد فواتير مشتريات.</td></tr>'}</tbody></table></div>`}
+let draft=[];
+function baseQty(m){return Number(m.qtyBase ?? (Number(m.qty||0)*Number(m.stripFactor||1)*Number(m.stripsPerBox||1)));}
+function unitCost(m){return Number(m.costBaseAvg ?? (Number(m.cost||0)/(Number(m.stripFactor||1)*Number(m.stripsPerBox||1))));}
+function factorFor(m,u){return u==='box'?Number(m.stripFactor||1)*Number(m.stripsPerBox||1):u==='strip'?Number(m.stripFactor||1):1;}
+function priceFor(m,u){return Number(u==='box'?(m.priceBox??m.price??0):u==='strip'?(m.priceStrip||0):(m.pricePiece||0));}
+function fillSalePrice(){let m=db.medicines.find(x=>x.id===$('#saleMed')?.value);if(!m)return;let u=$('#saleUnit').value;$('#salePrice').value=priceFor(m,u);$('#saleAvailability').textContent=`المتاح: ${(baseQty(m)/factorFor(m,u)).toLocaleString('ar-YE')} ${u==='box'?'علبة':u==='strip'?'شريط':m.baseUnit||'حبة'} — الرصيد الأساسي: ${baseQty(m)} ${m.baseUnit||'وحدة'}`;}
+function addSaleLine(){let m=db.medicines.find(x=>x.id===$('#saleMed').value),u=$('#saleUnit').value,q=Number($('#saleQty').value),p=Number($('#salePrice').value),factor=m?factorFor(m,u):1,qtyBase=q*factor;if(!m||q<=0||p<0)return alert('أدخل بيانات صحيحة.');if(qtyBase>baseQty(m))return alert('الكمية المطلوبة أكبر من الرصيد المتاح.');draft.push({id:m.id,name:m.name,unit:u,unitLabel:u==='box'?'علبة':u==='strip'?'شريط':m.baseUnit||'حبة',qty:q,qtyBase,price:p,revenue:q*p,costBase:unitCost(m),cost:qtyBase*unitCost(m)});$('#saleDraft').innerHTML=`<div class="tablewrap"><table><thead><tr><th>الدواء</th><th>الوحدة</th><th>الكمية</th><th>الإجمالي</th><th>تكلفة البضاعة</th><th>الربح</th></tr></thead><tbody>${draft.map(x=>`<tr><td>${x.name}</td><td>${x.unitLabel}</td><td>${x.qty}</td><td>${money(x.revenue)}</td><td>${money(x.cost)}</td><td>${money(x.revenue-x.cost)}</td></tr>`).join('')}</tbody></table></div><p><b>الإجمالي: ${money(draft.reduce((a,x)=>a+x.revenue,0))}</b>　 ${btn('حفظ الفاتورة','saveSale()','primary')} ${btn('إلغاء','draft=[];show("sales")')}</p>`}
+function saveSale(){if(!draft.length)return;let requested={};draft.forEach(x=>requested[x.id]=(requested[x.id]||0)+x.qtyBase);for(let mid in requested){let m=db.medicines.find(m=>m.id===mid);if(!m||baseQty(m)<requested[mid])return alert('الرصيد لا يكفي لإتمام الفاتورة بعد جمع الكميات المكررة للصنف.');}let total=draft.reduce((a,x)=>a+x.revenue,0),cost=draft.reduce((a,x)=>a+x.cost,0);draft.forEach(x=>{let m=db.medicines.find(m=>m.id===x.id);m.qtyBase=baseQty(m)-x.qtyBase;});db.sales.unshift({no:'S-'+Date.now(),date:today(),total,cost,profit:total-cost,items:draft});draft=[];save();show('sales');alert('تم حفظ الفاتورة وخصم المخزون بوحدة الأساس.');}
+function addMedicine(e){e.preventDefault();let f=Object.fromEntries(new FormData(e.target));let strip=Number(f.stripFactor),strips=Number(f.stripsPerBox),factor=strip*strips,opening=Number(f.openingBoxes),buyBox=Number(f.buyBox);if(strip<1||strips<1)return alert('تحقق من معامل التحويل.');db.medicines.push({id:id(),name:f.name,generic:f.generic,strength:f.strength,form:f.form,baseUnit:f.baseUnit,stripFactor:strip,stripsPerBox:strips,boxFactor:factor,priceBox:+f.priceBox,priceStrip:+f.priceStrip,pricePiece:+f.pricePiece,qtyBase:opening*factor,costBaseAvg:buyBox/factor,minBase:+f.minBase,manufacturer:f.manufacturer,barcode:f.barcode});save();show('medicines')}
+function deleteMed(mid){if(confirm('هل تريد حذف الصنف؟')){db.medicines=db.medicines.filter(m=>m.id!==mid);save();show('medicines')}}
+function addSupplier(e){e.preventDefault();let f=Object.fromEntries(new FormData(e.target));db.suppliers.push({id:id(),...f});save();show('suppliers')}
+function toggleNewPurchaseMed(){let isNew=$('#buyMed')?.value==='__new__';$('#newPurchaseMed').style.display=isNew?'block':'none';if(isNew)$('#buyUnit').value='box';}
+function addPurchase(){let selected=$('#buyMed').value,u=$('#buyUnit').value,q=Number($('#buyQty').value),c=Number($('#buyCost').value);if(q<=0||!Number.isFinite(q)||c<0||!Number.isFinite(c))return alert('أدخل كمية وسعر شراء صحيحين.');let m;if(selected==='__new__'){let name=$('#newBuyName').value.trim(),strip=Number($('#newBuyStrip').value),strips=Number($('#newBuyStrips').value);if(!name)return alert('اكتب الاسم التجاري للدواء الجديد.');if(strip<1||strips<1)return alert('تحقق من عدد الوحدات في الشريط والعلبة.');if(db.medicines.some(x=>x.name.trim().toLowerCase()===name.toLowerCase()&&x.strength===$('#newBuyStrength').value.trim()))return alert('هذا الصنف مسجل مسبقاً؛ اختره من قائمة الأدوية بدلاً من تكراره.');m={id:id(),name,generic:$('#newBuyGeneric').value.trim(),strength:$('#newBuyStrength').value.trim(),form:$('#newBuyForm').value,baseUnit:$('#newBuyBase').value.trim()||'حبة',stripFactor:strip,stripsPerBox:strips,boxFactor:strip*strips,priceBox:Number($('#newBuyPriceBox').value)||0,priceStrip:Number($('#newBuyPriceStrip').value)||0,pricePiece:Number($('#newBuyPricePiece').value)||0,qtyBase:0,costBaseAvg:0,minBase:0,manufacturer:$('#newBuyManufacturer').value.trim(),barcode:$('#newBuyBarcode').value.trim()};db.medicines.push(m);}else{m=db.medicines.find(x=>x.id===selected);if(!m)return alert('اختر دواءً من القائمة أو اختر إضافة دواء جديد.');}let factor=factorFor(m,u),qtyBase=q*factor,total=q*c,paid=Number($('#buyPaid').value)||0,oldQty=baseQty(m),oldCost=unitCost(m),newCostBase=c/factor,newQty=oldQty+qtyBase;m.costBaseAvg=newQty?((oldQty*oldCost)+(qtyBase*newCostBase))/newQty:newCostBase;m.qtyBase=newQty;db.purchases.unshift({no:'P-'+Date.now(),date:today(),supplier:$('#buySupplier').value,total,paid,expiry:$('#buyExpiry').value,medicine:m.name,medicineId:m.id,unit:u,qty:q,qtyBase,costPerUnit:c,costBase:newCostBase});save();show('purchases');alert('تم حفظ فاتورة الشراء وإضافة الدواء والكمية إلى المخزون بنجاح.')}
+function addExpense(e){e.preventDefault();let f=Object.fromEntries(new FormData(e.target));db.expenses.unshift({...f,amount:+f.amount});save();show('expenses')}
+function adjustStock(mid){let m=db.medicines.find(x=>x.id===mid),v=Number($('#count_'+mid).value);if(v<0)return;m.qty=v;save();show('stocktake');alert('تم اعتماد الرصيد الفعلي.')}
+function filterTable(id,v){document.querySelectorAll('#'+id+' tbody tr').forEach(r=>r.style.display=r.innerText.toLowerCase().includes(v.toLowerCase())?'':'none')}
+function backup(){let blob=new Blob([JSON.stringify(db,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='PharmaNex-backup-'+today()+'.json';a.click();URL.revokeObjectURL(a.href)}
+function restore(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let d=JSON.parse(r.result);if(!d.medicines||!d.sales)throw 0;db=d;save();alert('تمت الاستعادة بنجاح.');show('home')}catch{alert('ملف النسخة الاحتياطية غير صالح.')}};r.readAsText(f)}
+function clearData(){if(confirm('تحذير: سيتم حذف جميع بيانات الصيدلية من هذا الجهاز. هل أنت متأكد؟')){db={medicines:[],suppliers:[],sales:[],purchases:[],expenses:[]};save();show('home')}}
+function exportCSV(){let rows=[['الاسم التجاري','الاسم العلمي','التركيز','وحدة الأساس','كمية المخزون بوحدة الأساس','متوسط التكلفة للوحدة','سعر العلبة'],...db.medicines.map(m=>[m.name,m.generic,m.strength,m.baseUnit,baseQty(m),unitCost(m),m.priceBox])];let csv='\\uFEFF'+rows.map(r=>r.map(x=>'"'+String(x??'').replaceAll('"','""')+'"').join(',')).join('\\n');let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download='PharmaNex-medicines.csv';a.click()}
+function periodReport(){let a=$('#fromDate').value,b=$('#toDate').value,s=db.sales.filter(x=>x.date>=a&&x.date<=b),rev=s.reduce((n,x)=>n+x.total,0),profit=s.reduce((n,x)=>n+x.profit,0),ex=db.expenses.filter(x=>x.date>=a&&x.date<=b).reduce((n,x)=>n+x.amount,0);$('#periodResult').innerHTML=`<div class="cards"><div class="card"><div class="label">المبيعات</div><div class="value">${money(rev)}</div></div><div class="card"><div class="label">الربح الإجمالي</div><div class="value">${money(profit)}</div></div><div class="card"><div class="label">المصروفات</div><div class="value">${money(ex)}</div></div><div class="card"><div class="label">صافي الربح</div><div class="value">${money(profit-ex)}</div></div></div>`}
+show('home');setInterval(()=>$('#clock').textContent=new Date().toLocaleString('ar-YE'),1000);
+</script>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+import {
+  initializeAuth,
+  browserLocalPersistence,
+  signInAnonymously,
+  onAuthStateChanged
+} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+import {
+  initializeFirestore, doc, getDoc, setDoc, serverTimestamp
+} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyB-1VLuXwjchNp_PPEuywzwWna9VOKA98Y",
+  authDomain: "pharmanex-pro.firebaseapp.com",
+  projectId: "pharmanex-pro",
+  storageBucket: "pharmanex-pro.firebasestorage.app",
+  messagingSenderId: "588317177415",
+  appId: "1:588317177415:web:bbdd46edc3ca5e70d7e362",
+  measurementId: "G-ZH0WG31TL5"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = initializeAuth(app, { persistence: browserLocalPersistence });
+const cloudDB = initializeFirestore(app, {
+  experimentalForceLongPolling: true,
+  useFetchStreams: false
+});
+let currentUser = null;
+let authReady = false;
+let syncInProgress = false;
+
+const badge = () => document.getElementById("cloudStatus");
+function status(message, ok = false) {
+  if (!badge()) return;
+  badge().textContent = "Firebase: " + message;
+  badge().style.color = ok ? "#087e7b" : "#8a5b19";
+}
+function readableError(error) {
+  if (!error) return "خطأ غير معروف";
+  if (error.code === "auth/unauthorized-domain")
+    return "النطاق غير مسموح. أضف عنوان الموقع في Firebase Authentication > Settings > Authorized domains.";
+  if (error.code === "auth/operation-not-allowed")
+    return "تسجيل الدخول المجهول غير مفعّل. فعّل Anonymous من Authentication > Sign-in method.";
+  if (error.code === "permission-denied" || error.code === "firestore/permission-denied")
+    return "قواعد Firestore تمنع الوصول. راجع قواعد الأمان.";
+  if (error.name === "AbortError")
+    return "أُلغيت عملية الاتصال من المتصفح. افتح التطبيق من رابط HTTPS في Chrome، وتأكد من استقرار الإنترنت، ثم أعد المحاولة.";
+  return (error.code ? error.code + ": " : "") + (error.message || String(error));
+}
+
+async function loadCloudData(user) {
+  try {
+    status("جارٍ فحص النسخة السحابية…");
+    const ref = doc(cloudDB, "users", user.uid, "pharmacy", "main");
+    const snap = await getDoc(ref);
+    if (snap.exists() && window.setPharmaData) {
+      const remote = snap.data().data || {};
+      const hasLocal = !!localStorage.getItem("pharmanex_db");
+      if (!hasLocal || confirm("عُثر على نسخة Firebase. هل تريد تحميلها واستبدال البيانات المحلية الحالية؟")) {
+        window.setPharmaData(remote);
+        status("تم تحميل النسخة السحابية", true);
+      } else {
+        status("متصل — تم الاحتفاظ بالبيانات المحلية", true);
+      }
+    } else {
+      status("تم تسجيل الدخول — جاهز للمزامنة", true);
+    }
+  } catch (error) {
+    console.error("Firestore load error:", error);
+    status("تعذر تحميل البيانات: " + readableError(error));
+  }
+}
+
+window.cloudSyncNow = async () => {
+  if (!authReady || !currentUser) {
+    alert("لم يكتمل تسجيل الدخول إلى Firebase. تحقق من إعداد Authentication ثم أعد المحاولة.");
+    return;
+  }
+  if (syncInProgress) return;
+  syncInProgress = true;
+  try {
+    status("جارٍ رفع البيانات…");
+    await setDoc(
+      doc(cloudDB, "users", currentUser.uid, "pharmacy", "main"),
+      {
+        data: window.getPharmaData(),
+        updatedAt: serverTimestamp(),
+        schemaVersion: 2
+      },
+      { merge: true }
+    );
+    status("تمت المزامنة بنجاح", true);
+    alert("تمت مزامنة بيانات الصيدلية مع Firebase.");
+  } catch (error) {
+    console.error("Firestore sync error:", error);
+    status("فشلت المزامنة: " + readableError(error));
+    alert("تعذرت المزامنة:\n" + readableError(error));
+  } finally {
+    syncInProgress = false;
+  }
+};
+
+window.addEventListener("pharmanex-data-changed", () => {
+  if (!currentUser) return;
+  clearTimeout(window._pharmaCloudTimer);
+  window._pharmaCloudTimer = setTimeout(() => window.cloudSyncNow(), 1800);
+});
+
+let loginInProgress = false;
+let loadedUid = null;
+
+onAuthStateChanged(auth, async user => {
+  currentUser = user;
+  authReady = !!user;
+
+  if (user) {
+    if (loadedUid === user.uid) return;
+    loadedUid = user.uid;
+    status("تم تسجيل الدخول — جارٍ فحص البيانات…");
+    await loadCloudData(user);
+    return;
+  }
+
+  status("جارٍ تسجيل الدخول المجهول…");
+  if (loginInProgress) return;
+  loginInProgress = true;
+  try {
+    await signInAnonymously(auth);
+  } catch (error) {
+    console.error("Firebase Authentication error:", error);
+    status("تعذر تسجيل الدخول: " + readableError(error));
+  } finally {
+    loginInProgress = false;
+  }
+});
+</script>
+</body>
+</html>
